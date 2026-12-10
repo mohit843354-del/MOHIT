@@ -1,0 +1,6 @@
+{
+  "name": "Ajay Jewellers",
+  "description": "Ajay Jewellers luxury gold, diamond, and bridal storefront with product uploader and real-time order management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

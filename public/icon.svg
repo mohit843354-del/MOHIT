@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#4a1420" />
+  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#b08a3e" stroke-width="8" />
+  <polygon points="256,82 324,126 256,192 188,126" fill="none" stroke="#e8d6a6" stroke-width="10" stroke-linejoin="round" />
+  <line x1="188" y1="126" x2="324" y2="126" stroke="#e8d6a6" stroke-width="8" />
+  <text x="256" y="346" text-anchor="middle" font-family="Georgia, serif" font-size="168" font-weight="700" fill="#e8d6a6" letter-spacing="8">AJ</text>
+</svg>

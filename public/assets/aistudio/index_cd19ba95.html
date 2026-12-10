@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ajay Jewellers | Fine Gold & Diamond Jewellery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --maroon:#4a1420; --gold:#b08a3e; --gold-l:#e8d6a6; --ivory:#faf6ef; --ink:#2a1d17; --muted:#7b6a5c; --line:#e6d9bf; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', Arial, sans-serif; color: var(--ink); background: var(--ivory); line-height: 1.6; }
+  h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; }
+  a { color: inherit; text-decoration: none; }
+  [hidden] { display: none !important; }
+  section { padding: 4.5rem 6vw; }
+  .title { text-align: center; font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin-bottom: 0.4rem; }
+  .sub { text-align: center; color: var(--muted); margin-bottom: 2.5rem; font-size: 0.95rem; }
+  .cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .announce { background: var(--maroon); color: #f3e4c2; text-align: center; font-size: 0.8rem; letter-spacing: 0.08em; padding: 0.55rem; }
+  header { background: #fff; text-align: center; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  .logo { display: block; font-family: 'Playfair Display', serif; font-size: 2rem; letter-spacing: 0.12em; color: var(--maroon); padding: 0.9rem 0 0.4rem; }
+  nav { display: flex; justify-content: center; gap: 2.2rem; padding: 0.6rem 4vw 0.9rem; flex-wrap: wrap; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  nav a:hover { color: var(--gold); }
+
+  .btn { display: inline-block; padding: 0.85rem 2rem; border: 1px solid var(--gold); background: var(--gold); color: #fff; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; cursor: pointer; font-family: inherit; }
+  .btn:hover { background: #8e6d2b; border-color: #8e6d2b; }
+  .btn.light { background: transparent; border-color: #fff; margin-left: 0.5rem; }
+  .btn.light:hover { background: #fff; color: var(--maroon); }
+
+  .hero { position: relative; overflow: hidden; height: min(82vh, 640px); display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; background: linear-gradient(135deg, #5a1a22, #2a0d12); }
+  .shade { position: absolute; inset: 0; background: rgba(30, 10, 12, 0.35); }
+  .hero .in { position: relative; padding: 1rem; }
+  .eyebrow { letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.75rem; color: var(--gold-l); }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); margin: 0.6rem 0 1.2rem; }
+
+  .circles { display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; }
+  .circle { text-align: center; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .circle .ph { position: relative; overflow: hidden; width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 0.7rem; background: linear-gradient(135deg, #f0e0b4, #c9a25a); border: 3px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+
+  .rate { background: var(--maroon); color: #fff; text-align: center; }
+  .rate .title { color: #fff; }
+  .rate-grid { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .rate-grid span { display: block; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-l); }
+  .rate-grid strong { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 2rem; }
+  .rate small { display: block; margin-top: 1.2rem; color: #e7d3b0; font-size: 0.8rem; }
+
+  .tabs { display: flex; justify-content: center; gap: 0.6rem; margin-bottom: 2.2rem; flex-wrap: wrap; }
+  .tab { background: none; border: 1px solid var(--line); padding: 0.5rem 1.2rem; font: inherit; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; color: var(--ink); }
+  .tab.active, .tab:hover { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+  .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.6rem; max-width: 1140px; margin: 0 auto; }
+  .product { background: #fff; text-align: center; }
+  .product .pic { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: linear-gradient(160deg, #f3e6c4, #d9b86b); display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+  .product .info { padding: 1rem 0; }
+  .product .type { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .product h3 { font-size: 1.15rem; margin: 0.25rem 0; }
+  .product .price { color: var(--gold); font-weight: 700; }
+
+  .editorial { display: grid; grid-template-columns: 1fr 1fr; background: #fff; }
+  .editorial .ph { position: relative; min-height: 420px; overflow: hidden; background: linear-gradient(135deg, #7a2a35, #3a1219); }
+  .editorial .txt { display: flex; flex-direction: column; justify-content: center; padding: 3rem 6vw; }
+  .editorial h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 1rem; }
+  .editorial p { color: var(--muted); margin-bottom: 1.5rem; }
+  .editorial .btn { align-self: flex-start; background: var(--maroon); border-color: var(--maroon); }
+
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; max-width: 880px; margin: 0 auto 2.5rem; }
+  .plan { background: #fff; border: 1px solid var(--line); padding: 2rem 1.5rem; text-align: center; }
+  .plan h3 { font-size: 1.3rem; }
+  .plan .monthly { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); margin: 0.5rem 0; }
+  .plan .months { color: var(--muted); font-size: 0.88rem; }
+  .plan .benefit { margin-top: 0.9rem; background: var(--gold-l); padding: 0.5rem; font-size: 0.88rem; }
+  .apply { max-width: 560px; margin: 0 auto; background: #fff; border: 1px solid var(--line); padding: 2.2rem; display: grid; gap: 0.9rem; }
+  .apply h3 { text-align: center; font-size: 1.4rem; }
+  .apply label { display: grid; gap: 0.3rem; font-size: 0.82rem; color: var(--muted); }
+  .apply input, .apply select, .apply textarea { font: inherit; padding: 0.7rem; border: 1px solid var(--line); background: var(--ivory); color: var(--ink); }
+  .apply .btn { width: 100%; }
+  .hp { position: absolute; left: -9999px; }
+  #formStatus { text-align: center; font-size: 0.9rem; min-height: 1.3em; color: var(--maroon); }
+
+  .visit { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; max-width: 960px; margin: 0 auto; text-align: center; background: #fff; }
+  .visit h3 { color: var(--gold); font-size: 1.15rem; margin-bottom: 0.4rem; }
+  .visit p { color: var(--muted); white-space: pre-line; }
+
+  footer { background: #1d1412; color: #bfae92; text-align: center; padding: 3rem 6vw 1.6rem; font-size: 0.85rem; }
+  footer .logo { color: #e8d6a6; padding: 0 0 0.8rem; font-size: 1.5rem; }
+  .wa { position: fixed; right: 1.1rem; bottom: 1.1rem; background: #25d366; color: #fff; padding: 0.75rem 1.2rem; border-radius: 30px; font-size: 0.88rem; z-index: 30; box-shadow: 0 4px 14px rgba(0,0,0,0.2); }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; max-width: 1100px; margin: 0 auto; }
+  .gallery .ph { position: relative; overflow: hidden; aspect-ratio: 3 / 4; background: linear-gradient(160deg, #f3e6c4, #c9a25a); }
+  .gallery .cap { text-align: center; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 0.6rem; }
+
+  @media (max-width: 760px) {
+    .editorial { grid-template-columns: 1fr; }
+    .editorial .ph { min-height: 260px; }
+    nav { gap: 1.1rem; }
+    .btn.light { margin: 0.6rem 0 0; }
+    section { padding: 3rem 5vw; }
+  }
+</style>
+</head>
+<body>
+
+<div class="announce" data-setting="Banner">Free shipping on orders above Rs. 10,000 | Lifetime exchange on diamonds*</div>
+
+<header>
+  <a href="#home" class="logo" data-setting="ShopName">AJAY JEWELLERS</a>
+  <nav>
+    <a href="#gold-rate">Gold Rate</a>
+    <a href="#collections">Collections</a>
+    <a href="#schemes">Gold Savings</a>
+    <a href="#visit">Stores</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.instagram.com/ajay_jewellers_araria/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+</header>
+
+<section class="hero" id="home" style="padding:0">
+  <img class="cover" src="hero.jpg" alt="" onerror="this.remove()">
+  <div class="shade"></div>
+  <div class="in">
+    <div class="eyebrow">Fine Jewellery Since <span data-setting="Year">[Year]</span></div>
+    <h1>Jewellery Made for Your Moments</h1>
+    <a href="#collections" class="btn">Shop Now</a>
+    <a href="#schemes" class="btn light">Gold Savings</a>
+  </div>
+</section>
+
+<section id="collections">
+  <h2 class="title">Shop by Category</h2>
+  <p class="sub">Gold, diamond, silver and bridal for every occasion</p>
+  <div class="circles">
+    <a href="#products" class="circle"><div class="ph"><img class="cover" src="cat-gold.jpg" alt="" onerror="this.remove()"></div>Gold</a>
+    <a href="#products" class="circle"><div class="ph"><img class="cover" src="cat-diamond.jpg" alt="" onerror="this.remove()"></div>Diamond</a>
+    <a href="#products" class="circle"><div class="ph"><img class="cover" src="cat-silver.jpg" alt="" onerror="this.remove()"></div>Silver</a>
+    <a href="#products" class="circle"><div class="ph"><img class="cover" src="cat-bridal.jpg" alt="" onerror="this.remove()"></div>Bridal</a>
+  </div>
+</section>
+
+<section class="rate" id="gold-rate">
+  <h2 class="title">Today's Gold Rate</h2>
+  <div class="rate-grid">
+    <div><span>24K (999)</span><strong data-rate="24K">Rs. 12,873</strong></div>
+    <div><span>22K (916)</span><strong data-rate="22K">Rs. 11,800</strong></div>
+    <div><span>18K (750)</span><strong data-rate="18K">Rs. 9,655</strong></div>
+  </div>
+  <small>Per gram. Updated <span data-rate="Updated">4 December 2026</span>. Final price includes making charges and 3% GST.</small>
+</section>
+
+<section id="products">
+  <h2 class="title">Featured Jewellery</h2>
+  <p class="sub">Our most loved designs this season</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="products" id="productGrid"></div>
+</section>
+
+<section class="editorial">
+  <div class="ph"><img class="cover" src="model.jpg" alt="" onerror="this.remove()"></div>
+  <div class="txt">
+    <h2>The Bridal Edit</h2>
+    <p>Heirloom-inspired pieces for the wedding season, crafted in 22K gold and set with certified diamonds.</p>
+    <a href="#products" class="btn">Explore Bridal</a>
+  </div>
+</section>
+
+<section id="looks">
+  <h2 class="title">Worn by Our Models</h2>
+  <p class="sub">Pieces styled for every occasion</p>
+  <div class="gallery">
+    <div><div class="ph"><img class="cover" src="model1.jpg" alt="" onerror="this.remove()"></div><div class="cap">Bridal</div></div>
+    <div><div class="ph"><img class="cover" src="model2.jpg" alt="" onerror="this.remove()"></div><div class="cap">Festive</div></div>
+    <div><div class="ph"><img class="cover" src="model3.jpg" alt="" onerror="this.remove()"></div><div class="cap">Everyday</div></div>
+  </div>
+</section>
+
+<section id="schemes">
+  <h2 class="title">Gold Savings Scheme</h2>
+  <p class="sub">Save a fixed amount every month and buy gold at the end of your plan</p>
+  <div class="plans" id="plans"></div>
+  <form class="apply" id="schemeForm" name="scheme-application" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="scheme-application">
+    <h3>Apply for a Scheme</h3>
+    <p class="hp"><label>Leave this empty<input name="bot-field"></label></p>
+    <label>Full name<input name="name" type="text" autocomplete="name" required></label>
+    <label>Mobile number<input name="phone" type="tel" autocomplete="tel" required></label>
+    <label>Email (optional)<input name="email" type="email" autocomplete="email"></label>
+    <label>Choose a plan<select name="plan" id="appPlan" required></select></label>
+    <label>Message (optional)<textarea name="message" rows="3"></textarea></label>
+    <button type="submit" class="btn">Apply Now</button>
+    <div id="formStatus"></div>
+  </form>
+</section>
+
+<section class="visit" id="visit">
+  <div><h3>Address</h3><p data-setting="Address">[Your shop address]</p></div>
+  <div><h3>Phone &amp; WhatsApp</h3><p data-setting="Phone">[Your phone number]</p></div>
+  <div><h3>Opening Hours</h3><p data-setting="Hours">Mon to Sat: 10:00 AM to 8:00 PM
+Sunday: Closed</p></div>
+</section>
+
+<footer id="contact">
+  <span class="logo">AJAY JEWELLERS</span>
+  <p><span data-setting="Email">[Your email address]</span> &middot; <span data-setting="Phone">[Your phone number]</span></p>
+  <p style="margin-top:1rem">Instagram: <a href="https://www.instagram.com/ajay_jewellers_araria/" target="_blank" rel="noopener" style="color:#e8d6a6">@ajay_jewellers_araria</a></p>
+  <p style="margin-top:0.6rem">&copy; 2026 Ajay Jewellers. All rights reserved.</p>
+</footer>
+
+<a id="wa" class="wa" hidden target="_blank" rel="noopener">WhatsApp Us</a>
+
+<script>
+  /* SETUP: paste the Google Sheet CSV links here. Leave "" to use the built-in defaults. */
+  const CONFIG = {
+    rates: "",     // "Rates" tab
+    products: "",  // "Products" tab (Name, Category, Price, Type, Photo)
+    settings: "",  // "Settings" tab (Key, Value)
+    schemes: ""    // "Schemes" tab (Plan, Monthly, Months, Benefit)
+  };
+
+  const DEFAULTS = {
+    rates: { '24K': '12873', '22K': '11800', '18K': '9655', Updated: '4 December 2026' },
+    settings: {
+      ShopName: 'AJAY JEWELLERS',
+      Banner: 'Free shipping on orders above Rs. 10,000 | Lifetime exchange on diamonds*',
+      Year: '[Year]', Phone: '[Your phone number]', Email: '[Your email address]',
+      WhatsApp: '', Address: '[Your shop address]',
+      Hours: 'Mon to Sat: 10:00 AM to 8:00 PM\nSunday: Closed'
+    },
+    products: [
+      { Name: 'Classic Gold Band', Category: 'gold', Price: '[Price]', Type: 'Gold Ring', Photo: '' },
+      { Name: 'Solitaire Drop Earrings', Category: 'diamond', Price: '[Price]', Type: 'Diamond Earrings', Photo: '' },
+      { Name: 'Temple Necklace Set', Category: 'gold', Price: '[Price]', Type: 'Gold Necklace', Photo: 'necklace1.jpg' },
+      { Name: 'Oxidised Silver Anklet', Category: 'silver', Price: '[Price]', Type: 'Silver Jewellery', Photo: '' },
+      { Name: 'Royal Bridal Set', Category: 'bridal', Price: '[Price]', Type: 'Bridal Set', Photo: '' }
+    ],
+    schemes: [
+      { Plan: '11-Month Plan', Monthly: '[Amount]', Months: '11', Benefit: '[Benefit, e.g. last instalment free]' },
+      { Plan: '12-Month Plan', Monthly: '[Amount]', Months: '12', Benefit: '[Benefit, e.g. making charges waived]' }
+    ]
+  };
+
+  const EMOJI = { gold: '💍', diamond: '💎', silver: '⚪', bridal: '👑' };
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
+  const el = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
+  const fmt = (n) => Number(n).toLocaleString('en-IN');
+  const isNum = (v) => /^[0-9]+(\.[0-9]+)?$/.test(v);
+  const fmtPrice = (p) => (!p ? 'Price on request' : isNum(p) ? 'Rs. ' + fmt(p) : 'Rs. ' + p);
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], field = '', quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+        else if (c === '"') quoted = false;
+        else field += c;
+      } else if (c === '"') quoted = true;
+      else if (c === ',') { row.push(field.trim()); field = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text[i + 1] === '\n') i++;
+        row.push(field.trim()); rows.push(row); row = []; field = '';
+      } else field += c;
+    }
+    if (field || row.length) { row.push(field.trim()); rows.push(row); }
+    return rows.filter((r) => r.some((x) => x !== ''));
+  }
+
+  async function loadCSV(url) {
+    if (!url) return null;
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      return res.ok ? parseCSV(await res.text()) : null;
+    } catch (e) { return null; }
+  }
+
+  function toRates(rows) {
+    const out = {};
+    rows.forEach(([k, v]) => { if (k && v && k.toLowerCase() !== 'karat') out[k] = v; });
+    return out;
+  }
+
+  function toSettings(rows) {
+    const out = {};
+    rows.forEach(([k, v]) => { if (k && v && k.toLowerCase() !== 'key') out[k] = v; });
+    return out;
+  }
+
+  function toProducts(rows) {
+    return rows
+      .filter((r) => r[0] && r[0].toLowerCase() !== 'name')
+      .map(([Name, Category = '', Price = '', Type = '', Photo = '']) => ({ Name, Category: Category.toLowerCase(), Price, Type, Photo }));
+  }
+
+  function toSchemes(rows) {
+    return rows
+      .filter((r) => r[0] && r[0].toLowerCase() !== 'plan')
+      .map(([Plan, Monthly = '', Months = '', Benefit = '']) => ({ Plan, Monthly, Months, Benefit }));
+  }
+
+  function applyRates(r) {
+    $$('[data-rate]').forEach((node) => {
+      const key = node.dataset.rate;
+      if (r[key]) node.textContent = key === 'Updated' ? r[key] : 'Rs. ' + (isNum(r[key]) ? fmt(r[key]) : r[key]);
+    });
+  }
+
+  function applySettings(s) {
+    $$('[data-setting]').forEach((node) => {
+      const val = s[node.dataset.setting];
+      if (val) node.textContent = val;
+    });
+    const wa = (s.WhatsApp || '').replace(/\D/g, '');
+    if (wa) {
+      const link = $('#wa');
+      link.href = 'https://wa.me/' + wa;
+      link.hidden = false;
+    }
+  }
+
+  function renderProducts(list) {
+    const grid = $('#productGrid');
+    const tabs = $('#tabs');
+    grid.textContent = '';
+    tabs.textContent = '';
+
+    list.forEach((p) => {
+      const card = el('div', 'product');
+      card.dataset.cat = p.Category;
+      const pic = el('div', 'pic');
+      pic.textContent = EMOJI[p.Category] || '💍';
+      if (p.Photo) {
+        const img = el('img', 'cover');
+        img.src = p.Photo;
+        img.alt = p.Name;
+        img.onerror = () => img.remove();
+        pic.append(img);
+      }
+      const info = el('div', 'info');
+      const type = el('div', 'type'); type.textContent = p.Type || p.Category;
+      const name = el('h3'); name.textContent = p.Name;
+      const price = el('div', 'price'); price.textContent = fmtPrice(p.Price);
+      info.append(type, name, price);
+      card.append(pic, info);
+      grid.append(card);
+    });
+
+    const cats = [...new Set(list.map((p) => p.Category).filter(Boolean))];
+    ['all', ...cats].forEach((c, i) => {
+      const btn = el('button', 'tab' + (i === 0 ? ' active' : ''));
+      btn.textContent = c === 'all' ? 'All' : c.charAt(0).toUpperCase() + c.slice(1);
+      btn.addEventListener('click', () => {
+        tabs.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
+        btn.classList.add('active');
+        grid.querySelectorAll('.product').forEach((card) => {
+          card.hidden = c !== 'all' && card.dataset.cat !== c;
+        });
+      });
+      tabs.append(btn);
+    });
+  }
+
+  function renderSchemes(list) {
+    const plans = $('#plans');
+    const select = $('#appPlan');
+    plans.textContent = '';
+    select.textContent = '';
+    list.forEach((s) => {
+      const card = el('div', 'plan');
+      const name = el('h3'); name.textContent = s.Plan;
+      const monthly = el('div', 'monthly');
+      monthly.textContent = 'Rs. ' + (isNum(s.Monthly) ? fmt(s.Monthly) : s.Monthly) + ' / month';
+      const months = el('div', 'months');
+      months.textContent = s.Months ? s.Months + ' monthly payments' : '';
+      const benefit = el('div', 'benefit'); benefit.textContent = s.Benefit;
+      card.append(name, monthly, months, benefit);
+      plans.append(card);
+
+      const option = el('option'); option.textContent = s.Plan;
+      select.append(option);
+    });
+  }
+
+  function setupForm() {
+    const form = $('#schemeForm');
+    const status = $('#formStatus');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = 'Sending your application...';
+      try {
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString()
+        });
+        if (!res.ok) throw new Error('send failed');
+        form.reset();
+        status.textContent = 'Thank you! We have received your application and will contact you shortly.';
+      } catch (err) {
+        status.textContent = 'We could not send your application. Please call us on ' + $('[data-setting=Phone]').textContent + '.';
+      }
+    });
+  }
+
+  (async function init() {
+    const [ratesRows, productRows, settingsRows, schemeRows] = await Promise.all([
+      loadCSV(CONFIG.rates), loadCSV(CONFIG.products), loadCSV(CONFIG.settings), loadCSV(CONFIG.schemes)
+    ]);
+
+    const rates = { ...DEFAULTS.rates, ...(ratesRows ? toRates(ratesRows) : {}) };
+    const settings = { ...DEFAULTS.settings, ...(settingsRows ? toSettings(settingsRows) : {}) };
+    const products = productRows && toProducts(productRows).length ? toProducts(productRows) : DEFAULTS.products;
+    const schemes = schemeRows && toSchemes(schemeRows).length ? toSchemes(schemeRows) : DEFAULTS.schemes;
+
+    applyRates(rates);
+    applySettings(settings);
+    renderProducts(products);
+    renderSchemes(schemes);
+    setupForm();
+  })();
+</script>
+</body>
+</html>

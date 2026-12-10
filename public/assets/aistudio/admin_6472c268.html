@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ajay Jewellers | Owner Panel</title>
+<style>
+  :root { --maroon:#4a1420; --gold:#b08a3e; --ivory:#faf6ef; --ink:#2a1d17; --line:#e6d9bf; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { font-family: Arial, sans-serif; background: var(--ivory); color: var(--ink); margin: 0; padding: 1rem; max-width: 760px; margin: 0 auto; }
+  header { background: var(--maroon); color: #f3e4c2; padding: 1rem 1.2rem; border-radius: 6px; margin-bottom: 1rem; }
+  header h1 { margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: 1.3rem; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
+  .card h2 { margin: 0 0 0.8rem; font-family: Georgia, serif; font-weight: 400; font-size: 1.1rem; color: var(--maroon); }
+  label { display: grid; gap: 0.25rem; font-size: 0.85rem; margin-bottom: 0.7rem; }
+  input, textarea { font: inherit; padding: 0.6rem; border: 1px solid var(--line); border-radius: 4px; width: 100%; background: #fff; color: var(--ink); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.2rem 0.8rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; padding-bottom: 0.6rem; border-bottom: 1px dashed var(--line); }
+  .row input { flex: 1 1 110px; }
+  button { font: inherit; padding: 0.6rem 1rem; border: 0; border-radius: 4px; background: var(--gold); color: #fff; cursor: pointer; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  button.ghost { background: #fff; color: var(--maroon); border: 1px solid var(--maroon); }
+  button.del { background: #fff; color: #b03a3a; border: 1px solid #b03a3a; padding: 0.5rem 0.7rem; }
+  button.wide { width: 100%; }
+  .save { width: 100%; padding: 1rem; font-size: 1rem; background: var(--maroon); margin: 0.5rem 0 1rem; }
+  #status { text-align: center; font-size: 0.95rem; min-height: 1.3em; }
+  .err { color: #b03a3a; font-size: 0.85rem; min-height: 1.2em; }
+</style>
+</head>
+<body>
+
+<header><h1>Ajay Jewellers | Owner Panel</h1></header>
+
+<div class="card" id="login">
+  <h2>Sign in</h2>
+  <input id="pin" type="password" inputmode="numeric" placeholder="Enter your PIN">
+  <button id="loginBtn" class="wide" style="margin-top:0.6rem">Open Panel</button>
+  <p class="err" id="loginMsg"></p>
+</div>
+
+<div id="panel" hidden>
+
+  <div class="card">
+    <h2>Today's Gold Rate (per gram)</h2>
+    <div class="grid2">
+      <label>24K<input id="r24" inputmode="decimal"></label>
+      <label>22K<input id="r22" inputmode="decimal"></label>
+      <label>18K<input id="r18" inputmode="decimal"></label>
+    </div>
+    <label>Date shown on website<input id="rUpdated" placeholder="e.g. 8 December 2026"></label>
+  </div>
+
+  <div class="card">
+    <h2>Shop Details</h2>
+    <label>Top banner message<input id="sBanner"></label>
+    <div class="grid2">
+      <label>Shop name<input id="sShopName"></label>
+      <label>Trusted since (year)<input id="sYear"></label>
+      <label>Phone<input id="sPhone"></label>
+      <label>Email<input id="sEmail"></label>
+      <label>WhatsApp number (with country code, e.g. 919876543210)<input id="sWhatsApp"></label>
+    </div>
+    <label>Address<textarea id="sAddress" rows="2"></textarea></label>
+    <label>Opening hours<textarea id="sHours" rows="2"></textarea></label>
+  </div>
+
+  <div class="card">
+    <h2>Gold Savings Plans</h2>
+    <div id="schemesList"></div>
+    <button class="ghost" id="addScheme">+ Add plan</button>
+  </div>
+
+  <div class="card">
+    <h2>Products</h2>
+    <div id="productsList"></div>
+    <button class="ghost" id="addProduct">+ Add product</button>
+  </div>
+
+  <button class="save" id="saveBtn" disabled>Save and Publish to Website</button>
+  <div id="status"></div>
+</div>
+
+<script>
+  /* SETUP: fill these in once. */
+  const CONFIG = {
+    pin: '2026',                      // change this to your own PIN
+    token: 'change-this-secret',      // must match SECRET in apps-script.js
+    saveUrl: '',                      // Apps Script web app URL (from the deployment step)
+    rates: '', products: '', settings: '', schemes: ''   // the same CSV links used by the website
+  };
+
+  const $ = (s) => document.querySelector(s);
+  const loaded = { rates: false, products: false, settings: false, schemes: false };
+  const SETTINGS = {
+    ShopName: '#sShopName', Banner: '#sBanner', Year: '#sYear', Phone: '#sPhone',
+    Email: '#sEmail', WhatsApp: '#sWhatsApp', Address: '#sAddress', Hours: '#sHours'
+  };
+  const PRODUCT_HINTS = ['Name', 'Category (gold, diamond, silver, bridal, gifting)', 'Price (number)', 'Type (e.g. Diamond Earrings)', 'Photo file (e.g. ring1.jpg)'];
+  const SCHEME_HINTS = ['Plan name', 'Monthly amount', 'Number of months', 'Benefit'];
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], field = '', quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+        else if (c === '"') quoted = false;
+        else field += c;
+      } else if (c === '"') quoted = true;
+      else if (c === ',') { row.push(field.trim()); field = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text[i + 1] === '\n') i++;
+        row.push(field.trim()); rows.push(row); row = []; field = '';
+      } else field += c;
+    }
+    if (field || row.length) { row.push(field.trim()); rows.push(row); }
+    return rows.filter((r) => r.some((x) => x !== ''));
+  }
+
+  async function loadCSV(url) {
+    if (!url) return null;
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      return res.ok ? parseCSV(await res.text()) : null;
+    } catch (e) { return null; }
+  }
+
+  function setStatus(msg, isError) {
+    const s = $('#status');
+    s.textContent = msg;
+    s.style.color = isError ? '#b03a3a' : '#2a6b3a';
+  }
+
+  function addRow(container, hints, vals = []) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    hints.forEach((hint, i) => {
+      const input = document.createElement('input');
+      input.placeholder = hint;
+      input.value = vals[i] || '';
+      row.append(input);
+    });
+    const del = document.createElement('button');
+    del.className = 'del';
+    del.textContent = 'Remove';
+    del.addEventListener('click', () => row.remove());
+    row.append(del);
+    container.append(row);
+  }
+
+  function readRows(container) {
+    return [...container.querySelectorAll('.row')]
+      .map((row) => [...row.querySelectorAll('input')].map((i) => i.value.trim()))
+      .filter((r) => r[0]);
+  }
+
+  function fillRows(container, hints, rows) {
+    container.textContent = '';
+    rows.forEach((r) => addRow(container, hints, r));
+  }
+
+  async function loadAll() {
+    setStatus('Loading current values...');
+    const [rates, products, settings, schemes] = await Promise.all([
+      loadCSV(CONFIG.rates), loadCSV(CONFIG.products), loadCSV(CONFIG.settings), loadCSV(CONFIG.schemes)
+    ]);
+    loaded.rates = !!rates; loaded.products = !!products;
+    loaded.settings = !!settings; loaded.schemes = !!schemes;
+
+    if (rates) {
+      const m = {};
+      rates.forEach(([k, v]) => { if (k && k.toLowerCase() !== 'karat') m[k] = v || ''; });
+      $('#r24').value = m['24K'] || '';
+      $('#r22').value = m['22K'] || '';
+      $('#r18').value = m['18K'] || '';
+      $('#rUpdated').value = m['Updated'] || '';
+    }
+    if (settings) {
+      const m = {};
+      settings.forEach(([k, v]) => { if (k && k.toLowerCase() !== 'key') m[k] = v || ''; });
+      Object.entries(SETTINGS).forEach(([key, sel]) => { $(sel).value = m[key] || ''; });
+    }
+    if (products) fillRows($('#productsList'), PRODUCT_HINTS, products.filter((r) => r[0] && r[0].toLowerCase() !== 'name'));
+    if (schemes) fillRows($('#schemesList'), SCHEME_HINTS, schemes.filter((r) => r[0] && r[0].toLowerCase() !== 'plan'));
+
+    const any = Object.values(loaded).some(Boolean);
+    $('#saveBtn').disabled = !any;
+    setStatus(any ? 'Loaded. Make your changes, then tap Save.' : 'Paste the CSV links into CONFIG to load your current values.', !any);
+  }
+
+  async function save() {
+    if (!CONFIG.saveUrl) { setStatus('Add the Apps Script URL to CONFIG first.', true); return; }
+    const payload = { token: CONFIG.token };
+    if (loaded.rates) payload.rates = [
+      ['Karat', 'Price'],
+      ['24K', $('#r24').value.trim()], ['22K', $('#r22').value.trim()], ['18K', $('#r18').value.trim()],
+      ['Updated', $('#rUpdated').value.trim()]
+    ];
+    if (loaded.settings) payload.settings = [['Key', 'Value'], ...Object.entries(SETTINGS).map(([key, sel]) => [key, $(sel).value.trim()])];
+    if (loaded.products) payload.products = [['Name', 'Category', 'Price', 'Type', 'Photo'], ...readRows($('#productsList'))];
+    if (loaded.schemes) payload.schemes = [['Plan', 'Monthly', 'Months', 'Benefit'], ...readRows($('#schemesList'))];
+
+    const btn = $('#saveBtn');
+    btn.disabled = true;
+    setStatus('Saving...');
+    try {
+      await fetch(CONFIG.saveUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      setStatus('Saved. The website updates within a few minutes. Refresh the site to check.');
+    } catch (e) {
+      setStatus('Could not save. Check your internet connection and try again.', true);
+    }
+    btn.disabled = false;
+  }
+
+  $('#loginBtn').addEventListener('click', () => {
+    if ($('#pin').value === CONFIG.pin) {
+      $('#login').hidden = true;
+      $('#panel').hidden = false;
+      loadAll();
+    } else {
+      $('#loginMsg').textContent = 'Wrong PIN. Please try again.';
+    }
+  });
+  $('#addScheme').addEventListener('click', () => addRow($('#schemesList'), SCHEME_HINTS));
+  $('#addProduct').addEventListener('click', () => addRow($('#productsList'), PRODUCT_HINTS));
+  $('#saveBtn').addEventListener('click', save);
+</script>
+</body>
+</html>

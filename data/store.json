@@ -1,0 +1,331 @@
+{
+  "sessionSecret": "c3fafe3239e1ac296a404ef8a77360d24db7cc7eff7dc72177dcf2476ce37643",
+  "nextOrderNum": 1043,
+  "nextPolicyNum": 2,
+  "rates": {
+    "k24": 12873,
+    "k22": 11800,
+    "k18": 9655,
+    "updatedLabel": "8 December 2026",
+    "updatedAt": "2026-12-09T10:40:13.881Z"
+  },
+  "settings": {
+    "shopName": "AJAY JEWELLERS",
+    "banner": "Free insured shipping on orders above ₹10,000 | Lifetime exchange on certified diamonds",
+    "sinceYear": "1998",
+    "phone": "+91 79037 85848",
+    "email": "care@ajayjewellers.in",
+    "whatsapp": "917903785848",
+    "address": "Khariya Basti Rd, PHED Colony, Araria, Bihar 854311",
+    "hours": "Mon to Sat: 10:00 AM to 8:00 PM\nSunday: Closed",
+    "publicAppUrl": "",
+    "managerPin": "2026",
+    "uploaderPin": "1998",
+    "shopLocation": {
+      "placeId": "ChIJ9T83v6CJ7zkRZy4LERwVw8c",
+      "name": "AJAY JEWELLERS",
+      "formattedAddress": "Khariya Basti Rd, PHED Colony, Araria, Bihar 854311",
+      "lat": 26.1379155,
+      "lng": 87.4664552,
+      "googleMapsUri": "https://maps.google.com/?cid=14394372044295450215&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "updatedAt": "2026-12-10T09:53:15.534Z"
+    }
+  },
+  "products": [
+    {
+      "id": "prod-gold-ring-01",
+      "sku": "AJ-GR-101",
+      "name": "Classic Hammered Gold Band",
+      "category": "gold",
+      "type": "Gold Ring",
+      "purity": "22K",
+      "weightGrams": 6.4,
+      "price": 84500,
+      "stock": 8,
+      "featured": true,
+      "imageUrl": "/src/assets/images/product_gold_ring_1796748576061.jpg",
+      "description": "Hand-forged 22K BIS hallmarked gold band paired with delicate filigree detailing for timeless daily wear.",
+      "updatedAt": "2026-12-09T03:07:12.457Z"
+    },
+    {
+      "id": "prod-diamond-ear-02",
+      "sku": "AJ-DE-204",
+      "name": "Solitaire Halo Drop Earrings",
+      "category": "diamond",
+      "type": "Diamond Earrings",
+      "purity": "18K",
+      "weightGrams": 5.2,
+      "price": 118000,
+      "stock": 5,
+      "featured": true,
+      "imageUrl": "/src/assets/images/product_diamond_earrings_1796748574231.jpg",
+      "description": "IGI-certified round solitaire diamonds suspended on sleek 18K yellow gold articulated chains.",
+      "updatedAt": "2026-12-09T03:07:12.457Z"
+    },
+    {
+      "id": "prod-gold-neck-03",
+      "sku": "AJ-GN-309",
+      "name": "Lakshmi Temple Necklace Set",
+      "category": "gold",
+      "type": "Gold Necklace",
+      "purity": "22K",
+      "weightGrams": 42.5,
+      "price": 548000,
+      "stock": 3,
+      "featured": true,
+      "imageUrl": "/src/assets/images/product_gold_necklace_1796748576544.jpg",
+      "description": "Heirloom Nakshi temple craftsmanship in 22K antique-finish gold with freshwater pearl drops and matching jhumkas.",
+      "updatedAt": "2026-12-09T03:07:12.457Z"
+    },
+    {
+      "id": "prod-bridal-set-04",
+      "sku": "AJ-BR-412",
+      "name": "Royal Polki Bridal Choker",
+      "category": "bridal",
+      "type": "Bridal Set",
+      "purity": "22K",
+      "weightGrams": 68,
+      "price": 895000,
+      "stock": 2,
+      "featured": true,
+      "imageUrl": "/src/assets/images/product_bridal_set_1796748575627.jpg",
+      "description": "Signature wedding choker set in 22K gold featuring uncut polki diamonds, Basra-style pearls, and ruby beads.",
+      "updatedAt": "2026-12-09T03:07:12.457Z"
+    },
+    {
+      "id": "prod-bridal-jadau-05",
+      "sku": "AJ-BR-418",
+      "name": "Heritage Jadau Bridal Ensemble",
+      "category": "bridal",
+      "type": "Bridal Necklace",
+      "purity": "22K",
+      "weightGrams": 54.2,
+      "price": 715000,
+      "stock": 2,
+      "featured": true,
+      "imageUrl": "/src/assets/images/editorial_bridal_edit_1796748574188.jpg",
+      "description": "Meenakari-backed Kundan bridal choker and chandbali jhumkas crafted for heirloom wedding ceremonies.",
+      "updatedAt": "2026-12-09T03:07:12.457Z"
+    },
+    {
+      "id": "prod-silver-anklet-06",
+      "sku": "AJ-SL-502",
+      "name": "Oxidised Silver Ghungroo Anklet",
+      "category": "silver",
+      "type": "Silver Payal",
+      "purity": "925 Silver",
+      "weightGrams": 28,
+      "price": 4850,
+      "stock": 14,
+      "featured": true,
+      "imageUrl": "",
+      "description": "Traditional sterling silver payal finished with soft-chime handcrafted ghungroo bells and secure S-clasp.",
+      "updatedAt": "2026-12-09T03:07:12.457Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "AJ-1042",
+      "customerName": "Ananya Verma",
+      "customerPhone": "9835211044",
+      "customerEmail": "ananya.v@example.com",
+      "fulfillmentType": "delivery",
+      "address": "Station Road, Near Kali Mandir, Araria 854311",
+      "paymentMethod": "cod",
+      "items": [
+        {
+          "productId": "prod-diamond-ear-02",
+          "sku": "AJ-DE-204",
+          "name": "Solitaire Halo Drop Earrings",
+          "purity": "18K",
+          "weightGrams": 5.2,
+          "price": 118000,
+          "quantity": 1,
+          "imageUrl": "/src/assets/images/product_diamond_earrings_1796748574231.jpg"
+        }
+      ],
+      "subtotal": 118000,
+      "gstAmount": 3540,
+      "total": 121540,
+      "status": "pending",
+      "notes": "Gift box requested for anniversary.",
+      "createdAt": "2026-12-09T02:43:12.458Z",
+      "updatedAt": "2026-12-10T09:44:32.509Z"
+    },
+    {
+      "id": "AJ-1041",
+      "customerName": "Raghavendra Jha",
+      "customerPhone": "9431088721",
+      "customerEmail": "",
+      "fulfillmentType": "pickup",
+      "address": "Store Pickup — Ajay Jewellers Araria",
+      "paymentMethod": "pay_at_store",
+      "items": [
+        {
+          "productId": "prod-gold-neck-03",
+          "sku": "AJ-GN-309",
+          "name": "Lakshmi Temple Necklace Set",
+          "purity": "22K",
+          "weightGrams": 42.5,
+          "price": 548000,
+          "quantity": 1,
+          "imageUrl": "/src/assets/images/product_gold_necklace_1796748576544.jpg"
+        }
+      ],
+      "subtotal": 548000,
+      "gstAmount": 16440,
+      "total": 564440,
+      "status": "crafting",
+      "notes": "Sizing dori adjustment & final hallmark check.",
+      "createdAt": "2026-12-09T00:42:12.458Z",
+      "updatedAt": "2026-12-09T02:27:12.458Z"
+    },
+    {
+      "id": "AJ-1040",
+      "customerName": "Priya Singhania",
+      "customerPhone": "9934512908",
+      "customerEmail": "priya.s@example.com",
+      "fulfillmentType": "delivery",
+      "address": "College Road, Purnia, Bihar 854301",
+      "paymentMethod": "cod",
+      "items": [
+        {
+          "productId": "prod-gold-ring-01",
+          "sku": "AJ-GR-101",
+          "name": "Classic Hammered Gold Band",
+          "purity": "22K",
+          "weightGrams": 6.4,
+          "price": 84500,
+          "quantity": 1,
+          "imageUrl": "/src/assets/images/product_gold_ring_1796748576061.jpg"
+        }
+      ],
+      "subtotal": 84500,
+      "gstAmount": 2535,
+      "total": 87035,
+      "status": "completed",
+      "notes": "Delivered with BIS HUID certificate.",
+      "createdAt": "2026-12-08T07:07:12.458Z",
+      "updatedAt": "2026-12-08T23:07:12.458Z"
+    }
+  ],
+  "schemes": [
+    {
+      "id": "scheme-11m",
+      "name": "11-Month Swarna Plan",
+      "monthlyAmount": 5000,
+      "months": 11,
+      "benefit": "Up to 100% making charges waived on 22K gold jewellery"
+    },
+    {
+      "id": "scheme-12m",
+      "name": "12-Month Bridal Reserve",
+      "monthlyAmount": 10000,
+      "months": 12,
+      "benefit": "12th monthly instalment complimentary from Ajay Jewellers"
+    }
+  ],
+  "schemeApplications": [
+    {
+      "id": "AJ POLICY 001",
+      "name": "Meera Kumari",
+      "phone": "9835411220",
+      "email": "meera.k@example.com",
+      "planName": "12-Month Bridal Reserve",
+      "message": "Looking to start from next month for daughter wedding.",
+      "phoneVerified": true,
+      "status": "new",
+      "createdAt": "2026-12-09T01:32:12.458Z"
+    }
+  ],
+  "customers": [
+    {
+      "id": "cust-9f6d67cc",
+      "phone": "7903785848",
+      "name": "Mohit Kumar",
+      "deviceIds": [
+        "dev-904d11fd-9e5"
+      ],
+      "appDownloaded": true,
+      "isStandaloneLogin": true,
+      "subscribedDailyUpdates": true,
+      "createdAt": "2026-12-10T09:41:47.296Z",
+      "lastLoginAt": "2026-12-10T09:53:12.361Z",
+      "lastSeenUpdateId": "daily-1796895702607"
+    },
+    {
+      "id": "cust-aa8c0355",
+      "phone": "9835411220",
+      "name": "Meera Kumari",
+      "email": "meera.k@example.com",
+      "deviceIds": [],
+      "appDownloaded": false,
+      "isStandaloneLogin": false,
+      "subscribedDailyUpdates": true,
+      "createdAt": "2026-12-09T01:32:12.458Z",
+      "lastLoginAt": "2026-12-09T01:32:12.458Z"
+    },
+    {
+      "id": "cust-03d3e564",
+      "phone": "9934512908",
+      "name": "Priya Singhania",
+      "email": "priya.s@example.com",
+      "address": "College Road, Purnia, Bihar 854301",
+      "deviceIds": [],
+      "appDownloaded": false,
+      "isStandaloneLogin": false,
+      "subscribedDailyUpdates": true,
+      "createdAt": "2026-12-08T07:07:12.458Z",
+      "lastLoginAt": "2026-12-08T07:07:12.458Z"
+    },
+    {
+      "id": "cust-b9c90452",
+      "phone": "9431088721",
+      "name": "Raghavendra Jha",
+      "deviceIds": [],
+      "appDownloaded": false,
+      "isStandaloneLogin": false,
+      "subscribedDailyUpdates": true,
+      "createdAt": "2026-12-09T00:42:12.458Z",
+      "lastLoginAt": "2026-12-09T00:42:12.458Z"
+    },
+    {
+      "id": "cust-d9386799",
+      "phone": "9835211044",
+      "name": "Ananya Verma",
+      "email": "ananya.v@example.com",
+      "address": "Station Road, Near Kali Mandir, Araria 854311",
+      "deviceIds": [],
+      "appDownloaded": false,
+      "isStandaloneLogin": false,
+      "subscribedDailyUpdates": true,
+      "createdAt": "2026-12-09T02:43:12.458Z",
+      "lastLoginAt": "2026-12-09T02:43:12.458Z"
+    }
+  ],
+  "appInstalls": [
+    {
+      "id": "inst-86c49779",
+      "deviceId": "dev-904d11fd-9e5",
+      "platform": "Android App",
+      "isStandalone": true,
+      "customerPhone": "7903785848",
+      "customerName": "Mohit Kumar",
+      "installedAt": "2026-12-10T09:41:47.271Z",
+      "lastOpenedAt": "2026-12-10T09:53:12.361Z"
+    }
+  ],
+  "visitorLocations": [],
+  "dailyUpdates": [
+    {
+      "id": "daily-1796895702607",
+      "title": "Today’s Verified Gold Rate & Showroom Update",
+      "message": "Namaste from Ajay Jewellers, Araria! Today’s BIS hallmarked 24K & 22K gold rates are live on our app. Visit Kali Mandir Chowk or reserve 24K minted coins & bridal sets online.",
+      "k24_10g": 128730,
+      "k22_10g": 118000,
+      "k18_10g": 96550,
+      "createdBy": "Manager",
+      "createdAt": "2026-12-10T09:41:42.607Z"
+    }
+  ]
+}
